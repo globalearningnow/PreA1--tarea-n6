@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-A1 · Prepara la Unidad 6 · Mi familia</title>
+<style>
+  :root{
+    --green-dark:#1B6B49; --green:#1B8A5A; --green-mid:#2A9466; --green-bright:#2BA36F; --green-pale:#BDE8CE;
+    --mint:#DCF6E7; --bg:#F0FBF4; --text:#1F2A25; --muted:#5E6F66;
+    --ok:#2BA36F; --bad:#C4622D; --white:#FFFFFF; --card-border:#C8F0D8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.45}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+  header{background:var(--green-dark);color:var(--white);padding:28px 16px 24px;text-align:center}
+  .eyebrow{display:inline-block;background:var(--green-bright);color:var(--white);font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 14px;border-radius:20px;text-transform:uppercase}
+  h1{font-family:Cambria,Georgia,serif;font-size:34px;margin:12px 0 6px}
+  .sub{margin:0;opacity:.92}
+  .progress{max-width:860px;margin:18px auto 0;padding:0 16px}
+  .bar{height:10px;background:var(--green-pale);border-radius:6px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:var(--green-bright);transition:width .4s}
+  .ptext{font-size:14px;color:var(--muted);text-align:right;margin-top:4px}
+  .warn{display:none;gap:10px;align-items:center;border:1px solid var(--bad);color:#7a3418;background:#FBEDE5;border-radius:12px;padding:10px 14px;margin-top:16px;font-size:14px}
+  .ico{width:22px;height:22px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .task{background:var(--white);border:1px solid var(--card-border);border-radius:16px;padding:22px 20px;margin-top:22px;box-shadow:0 2px 6px rgba(27,107,73,.07)}
+  .task h2{font-family:Cambria,Georgia,serif;color:var(--green-dark);font-size:24px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:17px;font-family:Calibri,Arial,sans-serif;font-weight:700;flex-shrink:0}
+  .tag{display:inline-block;background:var(--mint);color:var(--green-dark);font-size:13px;font-weight:700;padding:3px 12px;border-radius:14px;margin-bottom:10px}
+  .inst{margin:4px 0 2px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .inst .ico{color:var(--green)}
+  .en{margin:0 0 14px;font-size:14px;color:var(--muted);font-style:italic}
+  .play{border:none;background:var(--green);color:#fff;border-radius:24px;padding:8px 16px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .play .ico{width:18px;height:18px}
+  .play:hover{background:var(--green-dark)}
+  .actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .check{border:none;background:var(--green-dark);color:#fff;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer}
+  .check:hover{background:var(--green)}
+  .score{font-weight:700;color:var(--green-dark)}
+
+  :root{--male:#1B8A5A; --female:#C98A12}
+  .mark{font-weight:700;font-size:20px;min-width:20px}
+
+  /* Tarea 1: adivinanzas */
+  .riddles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px}
+  .rid{border:1px solid var(--card-border);border-radius:12px;padding:12px 14px}
+  .rq{font-size:17px;margin-bottom:8px}
+  .rq b{font-family:Cambria,Georgia,serif;color:var(--green-dark)}
+  .ropts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ro{border:2px solid var(--green-pale);background:#fff;border-radius:20px;padding:5px 14px;font-size:16px;cursor:pointer;color:var(--text)}
+  .ro.sel{background:var(--green-dark);color:#fff;border-color:var(--green-dark);font-weight:700}
+  .rid.ok{border-color:var(--ok);background:#F3FBF6} .rid.bad{border-color:var(--bad);background:#FDF5F0}
+  .rid.ok .ro.sel{background:var(--ok);border-color:var(--ok)} .rid.bad .ro.sel{background:var(--bad);border-color:var(--bad)}
+  .rid .mark{margin-left:auto}
+  .rid.ok .mark{color:var(--ok)} .rid.bad .mark{color:var(--bad)}
+
+  /* Tarea 2: árbol */
+  .tree-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
+  .clips{display:flex;flex-direction:column;gap:8px}
+  .clip{display:flex;align-items:center;gap:10px;border:2px solid var(--card-border);border-radius:12px;padding:7px 10px;cursor:pointer;background:#fff}
+  .clip.sel{border-color:var(--green-dark);background:var(--mint)}
+  .clip .cn{width:28px;height:28px;border-radius:50%;background:var(--green-dark);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .clip .ct{flex:1;font-size:14px;color:var(--muted)}
+  .clip.ok{border-color:var(--ok)} .clip.bad{border-color:var(--bad)}
+  .tree{border:1px solid var(--card-border);border-radius:14px;padding:14px 10px;background:var(--bg)}
+  .gen{display:flex;justify-content:center;gap:10px;position:relative;padding-bottom:22px}
+  .gen:last-child{padding-bottom:0}
+  .gen:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:4px;width:2px;height:14px;background:var(--green-pale)}
+  .genlabel{position:absolute;left:4px;top:-2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .pers{position:relative;width:78px;border:2px solid var(--card-border);border-radius:12px;background:#fff;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:13px;color:var(--muted)}
+  .pers .face{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+  .pers .face .ico{width:22px;height:22px}
+  .pers.m .face{background:var(--male)} .pers.f .face{background:var(--female)}
+  .pers.me{cursor:default;border-color:var(--green-dark);background:var(--mint);color:var(--green-dark);font-weight:700}
+  .pers.ready:not(.me):hover{border-color:var(--green-bright)}
+  .pers .pb{position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;background:var(--green-dark);color:#fff;font-weight:700;font-size:14px;display:none;align-items:center;justify-content:center}
+  .pers.has .pb{display:flex}
+  .pers.ok{border-color:var(--ok)} .pers.ok .pb{background:var(--ok)}
+  .pers.bad{border-color:var(--bad)} .pers.bad .pb{background:var(--bad)}
+  .pers .role{font-size:12px;font-weight:700;color:var(--green-dark);min-height:15px}
+  .couple{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(255,255,255,.6)}
+
+  /* Tarea 3: ahorcado */
+  .hang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px}
+  .hw{border:1px solid var(--card-border);border-radius:12px;padding:12px 14px}
+  .hhint{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);margin-bottom:8px}
+  .hhint b{color:var(--green-dark)}
+  .hslots{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
+  .hs{width:30px;height:36px;border-bottom:3px solid var(--green-mid);display:flex;align-items:center;justify-content:center;font-family:Cambria,Georgia,serif;font-size:22px;font-weight:700;color:var(--green-dark)}
+  .hs.miss{color:var(--bad)}
+  .lives{display:flex;gap:4px;margin-bottom:8px;align-items:center;font-size:13px;color:var(--muted)}
+  .life{width:12px;height:12px;border-radius:50%;background:var(--green-bright)}
+  .life.lost{background:#E8D5CB}
+  .keys{display:flex;flex-wrap:wrap;gap:4px}
+  .key{width:30px;height:32px;border:1px solid var(--green-pale);border-radius:6px;background:#fff;font-weight:700;color:var(--green-dark);cursor:pointer;font-size:14px;padding:0}
+  .key:disabled{cursor:default}
+  .key.hit{background:var(--mint);border-color:var(--ok);color:var(--ok)}
+  .key.no{background:#F6EEE9;border-color:#E8D5CB;color:#B9A79C}
+  .hstate{font-weight:700;font-size:15px;margin-top:8px;min-height:20px}
+  .hw.win{border-color:var(--ok);background:#F3FBF6} .hw.win .hstate{color:var(--ok)}
+  .hw.lose{border-color:var(--bad);background:#FDF5F0} .hw.lose .hstate{color:var(--bad)}
+
+  /* Tarea 4: ficha */
+  .forms{display:flex;flex-direction:column;gap:14px}
+  .form{border:1px solid var(--card-border);border-radius:14px;overflow:hidden}
+  .fhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);padding:10px 14px;border-bottom:1px solid var(--card-border)}
+  .avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+  .avatar .ico{width:22px;height:22px}
+  .fname{font-weight:700;color:var(--green-dark)}
+  .fsub{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .fbody{padding:12px 14px;display:grid;grid-template-columns:120px 1fr 24px;gap:10px 12px;align-items:center}
+  .flabel{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .rels{display:flex;flex-wrap:wrap;gap:6px}
+  .rel{border:2px solid var(--green-pale);background:#fff;border-radius:20px;padding:4px 12px;font-size:15px;cursor:pointer;color:var(--text)}
+  .rel.sel{background:var(--green-dark);color:#fff;border-color:var(--green-dark);font-weight:700}
+  .tel{font-size:19px;font-family:Cambria,Georgia,serif;font-weight:700;color:var(--green-dark);border:2px solid var(--green-pale);border-radius:10px;padding:5px 10px;width:100%;max-width:220px;letter-spacing:.04em}
+  .tel:focus{outline:none;border-color:var(--green-mid)}
+  .fld.ok .rel.sel{background:var(--ok);border-color:var(--ok)} .fld.bad .rel.sel{background:var(--bad);border-color:var(--bad)}
+  .fld.ok .tel{border-color:var(--ok);background:#E3F6EB} .fld.bad .tel{border-color:var(--bad);background:#FBEDE5}
+  .fm.ok{color:var(--ok)} .fm.bad{color:var(--bad)}
+  .final{background:var(--green-dark);color:#fff;border-radius:16px;padding:22px;margin-top:26px;text-align:center}
+  .final .big{font-family:Cambria,Georgia,serif;font-size:30px;margin:6px 0}
+  .final button{background:#fff;color:var(--green-dark);border:none;border-radius:10px;padding:9px 20px;font-weight:700;font-size:15px;cursor:pointer;margin-top:8px}
+  footer{text-align:center;color:var(--muted);margin-top:26px;font-family:Cambria,Georgia,serif;font-size:18px}
+  @media (max-width:640px){h1{font-size:27px}.riddles,.tree-wrap,.hang{grid-template-columns:1fr}.fbody{grid-template-columns:1fr 24px}.flabel{grid-column:1/-1}.pers{width:68px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1v-4zM20 15h-3v5h2a1 1 0 0 0 1-1v-4z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v5M6 17v-5h12v5"/></symbol>
+    <symbol id="i-letters" viewBox="0 0 24 24"><path d="M4 19l4-12 4 12M5.5 15h5M15 19h5M15 11h5"/></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M8.5 10h7M8.5 14h7M8.5 18h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <span class="eyebrow">Pre-A1 · Español · Prepara la Unidad 6</span>
+  <h1>Mi familia</h1>
+  <p class="sub">Las palabras de la familia.</p>
+</header>
+<div class="progress"><div class="bar"><span id="bar"></span></div><div class="ptext" id="ptext">0 / 22</div></div>
+
+<div class="wrap">
+  <div class="warn" id="warn"><svg class="ico"><use href="#i-info"/></svg><span>Tu navegador no tiene voz en español. Abre esta página en Microsoft Edge o Google Chrome para escuchar el audio.</span></div>
+
+  <!-- TAREA 1 -->
+  <section class="task">
+    <h2><span class="num">1</span>Adivinanzas de familia</h2>
+    <span class="tag">Vocabulario: la familia</span>
+    <p class="inst"><svg class="ico"><use href="#i-bulb"/></svg>Lee y elige la palabra correcta.</p>
+    <p class="en">Read each riddle and choose the right family word. Example: <b>el padre de mi padre</b> = my father's father → <b>abuelo</b>.</p>
+    <div class="riddles" id="riddles"></div>
+    <div class="actions"><button class="check" data-task="1">Comprobar</button><span class="score" id="s1"></span></div>
+  </section>
+
+  <!-- TAREA 2 -->
+  <section class="task">
+    <h2><span class="num">2</span>La familia de Hugo</h2>
+    <span class="tag">Escuchar: ¿quién es?</span>
+    <p class="inst"><svg class="ico"><use href="#i-tree"/></svg>Toca un audio, escucha y toca a la persona en el árbol.</p>
+    <p class="en">Tap an audio and listen: a person from Hugo's family introduces themself. Then tap that person in the family tree. <span style="color:var(--male);font-weight:700">Green</span> = man · <span style="color:var(--female);font-weight:700">amber</span> = woman.</p>
+    <div class="tree-wrap">
+      <div class="clips" id="clips"></div>
+      <div class="tree" id="tree"></div>
+    </div>
+    <div class="actions"><button class="check" data-task="2">Comprobar</button><span class="score" id="s2"></span></div>
+  </section>
+
+  <!-- TAREA 3 -->
+  <section class="task">
+    <h2><span class="num">3</span>El ahorcado</h2>
+    <span class="tag">Vocabulario: escribir la familia</span>
+    <p class="inst"><svg class="ico"><use href="#i-letters"/></svg>Lee la pista y toca las letras para descubrir la palabra.</p>
+    <p class="en">Read the clue (in English) and tap letters to find the Spanish word. You have 6 lives for each word.</p>
+    <div class="hang" id="hang"></div>
+    <div class="actions"><span class="score" id="s3"></span></div>
+  </section>
+
+  <!-- TAREA 4 -->
+  <section class="task">
+    <h2><span class="num">4</span>Contacto de emergencia</h2>
+    <span class="tag">Escuchar: la familia y el teléfono</span>
+    <p class="inst"><svg class="ico"><use href="#i-form"/></svg>Escucha y completa la ficha del gimnasio.</p>
+    <p class="en">Listen to each person. Choose who their emergency contact is (relación) and write the phone number (teléfono).</p>
+    <div class="forms" id="forms"></div>
+    <div class="actions"><button class="check" data-task="4">Comprobar</button><span class="score" id="s4"></span></div>
+  </section>
+
+  <div class="final">
+    <div>Tu puntuación total</div>
+    <div class="big" id="total">0 / 22</div>
+    <div id="msg">Haz las cuatro tareas y pulsa «Comprobar».</div>
+    <button id="reset">Empezar otra vez</button>
+  </div>
+
+  <footer>¡Nos vemos en clase! — Fernanda.</footer>
+</div>
+
+<script>
+(function(){
+  const icon = (id) => '<svg class="ico"><use href="#'+id+'"/></svg>';
+  const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+  /* ---------- VOZ (automática: mujer / hombre) ---------- */
+  const synth = window.speechSynthesis;
+  let vF = null, vM = null, fakeMale = false;
+  const FEMALE = /\b(elvira|luc[ií]a|helena|laura|m[oó]nica|paulina|marisol|abril|esperanza|ximena|triana|irene|estrella|dalia|elena|sof[ií]a|camila|catalina|salom[eé]|valentina|beatriz|candela|carlota|nuria|larissa|lola|marta|mar[ií]a|renata|yolanda|karina|andrea|tania|nora|carla|google español|female|mujer)\b/i;
+  const MALE = /\b([aá]lvaro|jorge|pablo|diego|ra[uú]l|enrique|arnau|dar[ií]o|tom[aá]s|juan|carlos|gonzalo|manuel|alonso|andr[eé]s|gerardo|lorenzo|cristian|federico|emilio|sa[uú]l|el[ií]as|alex|mateo|pedro|rodrigo|roberto|javier|luis|marcelo|mario|sergio|v[ií]ctor|yago|rafael|jos[eé]|nil|teo|luciano|alberto|francisco|miguel|antonio|male|hombre)\b/i;
+  function quality(v){
+    let q = 0;
+    if(/natural|neural|online/i.test(v.name)) q += 100;
+    if(/premium|enhanced|mejorada/i.test(v.name)) q += 80;
+    if(/google/i.test(v.name)) q += 60;
+    if(/^es[-_]ES/i.test(v.lang)) q += 30;
+    if(!v.localService) q += 5;
+    return q;
+  }
+  function loadVoices(){
+    if(!synth) return;
+    const all = synth.getVoices();
+    const es = all.filter(v => /^es/i.test(v.lang)).sort((a,b)=>quality(b)-quality(a));
+    const mal = es.filter(v => MALE.test(v.name) && !/female/i.test(v.name));
+    let fem = es.filter(v => FEMALE.test(v.name) && !mal.includes(v));
+    if(!fem.length) fem = es.filter(v => !mal.includes(v));
+    vF = fem[0] || es[0] || null;
+    vM = mal[0] || vF;
+    fakeMale = !mal.length;
+    document.getElementById('warn').style.display = (all.length && !es.length) ? 'flex' : 'none';
+  }
+  if(!synth){ document.getElementById('warn').style.display='flex'; }
+  else { loadVoices(); synth.onvoiceschanged = loadVoices; }
+
+  let curBtn = null, token = 0, st = null;
+  function setBtn(b, state){
+    if(!b) return;
+    b.dataset.state = state;
+    b.innerHTML = (state==='playing' ? icon('i-pause')+'Pausa' : state==='paused' ? icon('i-play')+'Seguir' : icon('i-speaker')+b.dataset.label);
+  }
+  function finish(my){ if(my !== token) return; setBtn(curBtn,'idle'); curBtn = null; st = null; }
+  function next(my){
+    if(!st || my !== token) return;
+    if(st.idx >= st.lines.length){ finish(my); return; }
+    const l = st.lines[st.idx];
+    const u = new SpeechSynthesisUtterance(l.t);
+    u.rate = l.r || 0.92; u.pitch = 1;
+    const v = l.v === 'M' ? vM : vF;
+    if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'es-ES'; }
+    if(l.v === 'M' && fakeMale) u.pitch = 0.8;
+    u.onend = () => {
+      if(!st || my !== token) return;
+      st.idx++;
+      if(st.paused) return;
+      st.timer = setTimeout(()=>next(my), st.lines.length > 1 ? 350 : 0);
+    };
+    synth.speak(u);
+  }
+  function say(lines, btn){
+    if(!synth) return;
+    if(btn && btn === curBtn && st){
+      if(btn.dataset.state === 'playing'){ st.paused = true; clearTimeout(st.timer); if(synth.speaking) synth.pause(); setBtn(btn,'paused'); return; }
+      if(btn.dataset.state === 'paused'){ st.paused = false; setBtn(btn,'playing'); if(synth.paused) synth.resume(); else next(token); return; }
+    }
+    synth.cancel(); if(st) clearTimeout(st.timer);
+    setBtn(curBtn,'idle');
+    const my = ++token; curBtn = btn || null; setBtn(curBtn,'playing');
+    st = {lines, idx:0, paused:false, timer:null};
+    next(my);
+  }
+  const playBtn = (label) => { const b = el('button','play'); b.dataset.label = label; setBtn(b,'idle'); return b; };
+
+
+  /* ---------- PUNTUACIÓN ---------- */
+  const scores = {1:0,2:0,3:0,4:0};
+  const TOTAL = 22;
+  function updateTotal(){
+    const s = scores[1]+scores[2]+scores[3]+scores[4];
+    document.getElementById('total').textContent = s+' / '+TOTAL;
+    document.getElementById('ptext').textContent = s+' / '+TOTAL;
+    document.getElementById('bar').style.width = (s/TOTAL*100)+'%';
+    document.getElementById('msg').textContent =
+      s===TOTAL ? '¡Perfecto! Ya estás preparado/a para la Unidad 6.' :
+      s>=16 ? '¡Muy bien! Repasa los errores y vuelve a comprobar.' :
+      s>0 ? '¡Buen comienzo! Repite las tareas y vuelve a comprobar.' : 'Haz las cuatro tareas y pulsa «Comprobar».';
+  }
+
+  /* ---------- TAREA 1: adivinanzas ---------- */
+  const T1 = [
+    ['El padre de mi padre es mi…','abuelo',['tío','primo']],
+    ['La hija de mis padres es mi…','hermana',['prima','tía']],
+    ['El hermano de mi madre es mi…','tío',['abuelo','hijo']],
+    ['La hija de mi tía es mi…','prima',['hermana','madre']],
+    ['Mi padre y mi madre son mis…','padres',['abuelos','hijos']],
+    ['La madre de mis hijos es mi…','pareja',['hermana','abuela']]
+  ];
+  const riddles = document.getElementById('riddles');
+  T1.forEach(([q,a,wr])=>{
+    const r = el('div','rid'); r.dataset.ans = a;
+    const qq = el('div','rq'); qq.innerHTML = q.replace(/(padre|madre|padres|hija|hijos|tía|hermano)(?=\s|…|$)/g,'<b>$1</b>'); r.appendChild(qq);
+    const o = el('div','ropts');
+    shuffle([a].concat(wr)).forEach(w=>{
+      const b = el('button','ro',w); b.dataset.v = w;
+      b.addEventListener('click',()=>{ o.querySelectorAll('.ro').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); r.classList.remove('ok','bad'); r.querySelector('.mark').textContent=''; });
+      o.appendChild(b);
+    });
+    o.appendChild(el('span','mark'));
+    r.appendChild(o); riddles.appendChild(r);
+  });
+
+  /* ---------- TAREA 2: el árbol de Hugo ---------- */
+  const PEOPLE = {abuelo:'m', abuela:'f', tio:'m', padre:'m', madre:'f', primo:'m', hermana:'f'};
+  const ROLE = {abuelo:'abuelo', abuela:'abuela', tio:'tío', padre:'padre', madre:'madre', primo:'primo', hermana:'hermana'};
+  const CLIPS = [
+    {k:'abuela', v:'F', t:'Hola, soy Teresa. Soy la abuela de Hugo.'},
+    {k:'padre', v:'M', t:'Me llamo Andrés. Soy el padre de Hugo.'},
+    {k:'madre', v:'F', t:'Soy Pilar, la madre de Hugo.'},
+    {k:'tio', v:'M', t:'Hola, soy Ramón. Soy el tío de Hugo.'},
+    {k:'hermana', v:'F', t:'Me llamo Lola. Soy la hermana de Hugo.'},
+    {k:'primo', v:'M', t:'¡Hola! Soy Dani. Soy el primo de Hugo.'}
+  ];
+  const tree = document.getElementById('tree'), clipsEl = document.getElementById('clips');
+  const persEls = {}; let selClip = null; const assign = {}; // clipIndex -> person key
+  function person(k){
+    const p = el('button','pers '+PEOPLE[k]); p.dataset.k = k;
+    p.appendChild(el('span','pb'));
+    const f = el('span','face'); f.innerHTML = icon('i-person'); p.appendChild(f);
+    p.appendChild(el('span','role',''));
+    p.addEventListener('click',()=>{
+      if(selClip === null) return;
+      Object.keys(assign).forEach(ci=>{ if(assign[ci]===k) delete assign[ci]; });
+      assign[selClip] = k; selClip = null;
+      clipsEl.querySelectorAll('.clip').forEach(c=>c.classList.remove('sel'));
+      readyTree(false); renderTree(); clear2();
+    });
+    persEls[k] = p; return p;
+  }
+  function me(){ const p = el('div','pers me'); const f = el('span','face'); f.style.background='var(--green-dark)'; f.innerHTML = icon('i-person'); p.appendChild(f); p.appendChild(el('span',null,'Hugo (yo)')); return p; }
+  const g1 = el('div','gen'); const c1 = el('div','couple'); c1.appendChild(person('abuelo')); c1.appendChild(person('abuela')); g1.appendChild(c1);
+  const g2 = el('div','gen'); g2.appendChild(person('tio')); const c2 = el('div','couple'); c2.appendChild(person('padre')); c2.appendChild(person('madre')); g2.appendChild(c2);
+  const g3 = el('div','gen'); g3.appendChild(person('primo')); g3.appendChild(me()); g3.appendChild(person('hermana'));
+  [g1,g2,g3].forEach(g=>tree.appendChild(g));
+  function readyTree(on){ Object.values(persEls).forEach(p=>p.classList.toggle('ready',on)); }
+  function renderTree(){
+    Object.values(persEls).forEach(p=>{ p.classList.remove('has'); p.querySelector('.pb').textContent=''; });
+    Object.keys(assign).forEach(ci=>{ const p = persEls[assign[ci]]; p.classList.add('has'); p.querySelector('.pb').textContent = (+ci+1); });
+    clipsEl.querySelectorAll('.clip').forEach((c,i)=>{ c.querySelector('.ct').textContent = assign[i] ? 'En el árbol ✓' : 'Toca a la persona'; });
+  }
+  function clear2(){ Object.values(persEls).forEach(p=>{ p.classList.remove('ok','bad'); p.querySelector('.role').textContent=''; }); clipsEl.querySelectorAll('.clip').forEach(c=>c.classList.remove('ok','bad')); document.getElementById('s2').textContent=''; }
+  CLIPS.forEach((cl,i)=>{
+    const c = el('div','clip');
+    c.appendChild(el('span','cn',String(i+1)));
+    const b = playBtn('Escucha'); b.addEventListener('click',(e)=>{ e.stopPropagation(); selectClip(i); say([{t:cl.t, v:cl.v, r:0.88}], b); });
+    c.appendChild(b);
+    c.appendChild(el('span','ct','Toca a la persona'));
+    c.addEventListener('click',()=>selectClip(i));
+    clipsEl.appendChild(c);
+  });
+  function selectClip(i){ selClip = i; clipsEl.querySelectorAll('.clip').forEach((c,j)=>c.classList.toggle('sel', j===i)); readyTree(true); }
+
+  /* ---------- TAREA 3: el ahorcado ---------- */
+  const HANG = [['ABUELA','grandmother'],['HERMANO','brother'],['PRIMOS','cousins'],['TÍA','aunt']];
+  const LETTERS = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
+  const base = (ch) => ch.normalize('NFD').replace(/[̀-ͯ]/g,'') === 'N' && ch==='Ñ' ? 'Ñ' : ch.normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const hang = document.getElementById('hang');
+  let hangWins = 0, hangDone = 0;
+  HANG.forEach(([word,hint])=>{
+    const w = el('div','hw');
+    const h = el('div','hhint'); h.innerHTML = 'Pista: <b>'+hint+'</b>'; w.appendChild(h);
+    const slots = el('div','hslots');
+    word.split('').forEach(ch=>{ const s = el('span','hs'); s.dataset.ch = ch; slots.appendChild(s); });
+    w.appendChild(slots);
+    const lives = el('div','lives'); lives.appendChild(el('span',null,'Vidas: '));
+    const lifeEls = []; for(let i=0;i<6;i++){ const l = el('span','life'); lifeEls.push(l); lives.appendChild(l); }
+    w.appendChild(lives);
+    const keys = el('div','keys'); const state = el('div','hstate');
+    let miss = 0, over = false;
+    LETTERS.forEach(L=>{
+      const k = el('button','key',L);
+      k.addEventListener('click',()=>{
+        if(over) return;
+        k.disabled = true;
+        const hits = [...slots.children].filter(s=>base(s.dataset.ch)===L);
+        if(hits.length){ k.classList.add('hit'); hits.forEach(s=>s.textContent = s.dataset.ch); }
+        else { k.classList.add('no'); lifeEls[miss].classList.add('lost'); miss++; }
+        const solved = [...slots.children].every(s=>s.textContent);
+        if(solved){ over = true; w.classList.add('win'); state.textContent = '¡Muy bien! ✓'; hangWins++; finishOne(); }
+        else if(miss >= 6){ over = true; w.classList.add('lose'); state.textContent = 'La palabra es: '+word.toLowerCase();
+          [...slots.children].forEach(s=>{ if(!s.textContent){ s.textContent = s.dataset.ch; s.classList.add('miss'); } }); finishOne(); }
+      });
+      keys.appendChild(k);
+    });
+    w.appendChild(keys); w.appendChild(state); hang.appendChild(w);
+  });
+  function finishOne(){ hangDone++; scores[3] = hangWins; document.getElementById('s3').textContent = hangWins+' / '+HANG.length+(hangDone===HANG.length?' · ¡Terminado!':''); updateTotal(); }
+
+  /* ---------- TAREA 4: ficha de emergencia ---------- */
+  const RELS = ['madre','padre','hermana','hermano','tío','tía','abuela'];
+  const T4 = [
+    {name:'Marina', v:'F', c:'#C98A12', rel:'madre', tel:'634908217',
+     t:'Hola, soy Marina. Mi contacto de emergencia es mi madre. Se llama Rosa. Su teléfono es el seis, tres, cuatro... nueve, cero, ocho... dos, uno, siete.'},
+    {name:'Jorge', v:'M', c:'#1B8A5A', rel:'hermana', tel:'650221984',
+     t:'Me llamo Jorge. Mi contacto de emergencia es mi hermana, Paula. Su teléfono es el seis, cinco, cero... dos, dos, uno... nueve, ocho, cuatro.'},
+    {name:'Laura', v:'F', c:'#C98A12', rel:'tío', tel:'677045113',
+     t:'Hola, me llamo Laura. Mi contacto de emergencia es mi tío. Se llama Alberto. Su teléfono es el seis, siete, siete... cero, cuatro, cinco... uno, uno, tres.'}
+  ];
+  const forms = document.getElementById('forms');
+  T4.forEach(it=>{
+    const f = el('div','form');
+    const h = el('div','fhead');
+    const av = el('span','avatar'); av.style.background = it.c; av.innerHTML = icon('i-person'); h.appendChild(av);
+    const nm = el('div'); nm.appendChild(el('div','fsub','Ficha del gimnasio')); nm.appendChild(el('div','fname',it.name)); h.appendChild(nm);
+    const b = playBtn('Escucha'); b.style.marginLeft='auto'; b.addEventListener('click',()=>say([{t:it.t, v:it.v, r:0.85}], b)); h.appendChild(b);
+    f.appendChild(h);
+    const body = el('div','fbody');
+    body.appendChild(el('span','flabel','Relación'));
+    const rf = el('div','rels fld'); rf.dataset.ans = it.rel;
+    RELS.forEach(r=>{ const x = el('button','rel',r); x.addEventListener('click',()=>{ rf.querySelectorAll('.rel').forEach(y=>y.classList.remove('sel')); x.classList.add('sel'); rf.classList.remove('ok','bad'); rm.textContent=''; rm.className='mark fm'; }); rf.appendChild(x); });
+    body.appendChild(rf); const rm = el('span','mark fm'); body.appendChild(rm);
+    body.appendChild(el('span','flabel','Teléfono'));
+    const tw = el('div','fld'); tw.dataset.ans = it.tel;
+    const tel = el('input','tel'); tel.type='text'; tel.inputMode='numeric'; tel.placeholder='6__ ___ ___'; tel.autocomplete='off';
+    tel.addEventListener('input',()=>{ const d = tel.value.replace(/\D/g,'').slice(0,9); tel.value = d.replace(/(\d{3})(?=\d)/g,'$1 ').trim(); tw.classList.remove('ok','bad'); tm.textContent=''; tm.className='mark fm'; });
+    tw.appendChild(tel); body.appendChild(tw); const tm = el('span','mark fm'); body.appendChild(tm);
+    f.appendChild(body); forms.appendChild(f);
+  });
+
+  /* ---------- COMPROBAR ---------- */
+  document.querySelectorAll('.check').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const t = btn.dataset.task; let n=0, max=0;
+      if(t==='1'){
+        max = T1.length;
+        riddles.querySelectorAll('.rid').forEach(r=>{ const s = r.querySelector('.ro.sel'); const ok = s && s.dataset.v === r.dataset.ans; r.classList.remove('ok','bad'); r.classList.add(ok?'ok':'bad'); r.querySelector('.mark').textContent = ok?'✓':'✗'; if(ok) n++; });
+      }
+      if(t==='2'){
+        max = CLIPS.length; clear2();
+        CLIPS.forEach((cl,i)=>{
+          const c = clipsEl.children[i]; const ok = assign[i] === cl.k;
+          c.classList.add(ok?'ok':'bad'); if(assign[i]) persEls[assign[i]].classList.add(ok?'ok':'bad');
+          if(ok){ n++; persEls[cl.k].querySelector('.role').textContent = ROLE[cl.k]; }
+        });
+      }
+      if(t==='4'){
+        max = T4.length*2;
+        forms.querySelectorAll('.fbody').forEach(bd=>{
+          const flds = bd.querySelectorAll('.fld'), marks = bd.querySelectorAll('.fm');
+          const rs = flds[0].querySelector('.rel.sel'); const ok1 = rs && rs.textContent === flds[0].dataset.ans;
+          const ok2 = flds[1].querySelector('.tel').value.replace(/\D/g,'') === flds[1].dataset.ans;
+          [[flds[0],marks[0],ok1],[flds[1],marks[1],ok2]].forEach(([f,m,ok])=>{ f.classList.remove('ok','bad'); f.classList.add(ok?'ok':'bad'); m.textContent = ok?'✓':'✗'; m.className = 'mark fm '+(ok?'ok':'bad'); if(ok) n++; });
+        });
+      }
+      scores[t]=n;
+      document.getElementById('s'+t).textContent = n+' / '+max;
+      updateTotal();
+    });
+  });
+  document.getElementById('reset').addEventListener('click',()=>location.reload());
+})();
+</script>
+</body>
+</html>
